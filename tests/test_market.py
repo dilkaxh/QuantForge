@@ -137,3 +137,15 @@ def test_demo_provenance_guard(tmp_path):
     with pytest.raises(ValueError, match="synthetic"):
         run(panel([100, 101]), tmp_path, market="us", source="demo",
             price_basis="raw-close", provenance="simulation")
+
+
+def test_excel_dashboard(tmp_path):
+    from openpyxl import load_workbook
+    data = run(demo_prices("us", periods=20), tmp_path, market="us", source="demo", price_basis="synthetic", provenance="test")
+    book = load_workbook(tmp_path / "research_dashboard.xlsx")
+    assert len(book["Dashboard"]._charts) == 4
+    assert book["Dashboard"]["F6"].value == pytest.approx(data["summary_statistics"].iloc[0]["cagr"])
+    assert book["Correlation"]["B5"].value == pytest.approx(1)
+    assert "SIMULATED" in book["Dashboard"]["A2"].value
+    assert len(book.sheetnames) == 8
+    book.close()
