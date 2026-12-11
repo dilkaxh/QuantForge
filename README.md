@@ -37,7 +37,7 @@ python -m quantforge.pipeline --market us --source demo
 python -m quantforge.pipeline --market psx --source demo
 ```
 
-The demos do not require market-data access. Both use seeded, simulated weekday prices and write CSV tables, a chart and source metadata to `outputs/<market>/<source>/`. The generated weekdays are not official exchange calendars.
+The demos do not require market-data access. Both use seeded, simulated weekday prices and write CSV tables, a chart, an Excel research dashboard and source metadata to `outputs/<market>/<source>/`. The generated weekdays are not official exchange calendars.
 
 Prefer a notebook? Open [Market data and returns](notebooks/01_market_data_and_returns.ipynb) in Jupyter or upload it to [Google Colab](https://colab.research.google.com/). The notebook runs on its own with NumPy, pandas and Matplotlib; its saved outputs are from the synthetic US example.
 
@@ -68,6 +68,10 @@ python -m quantforge.pipeline --market psx --source csv --csv data/raw/psx_price
 ```
 
 The importer also accepts `split-adjusted` and `total-return-adjusted` price bases. State the adjustment methodology in `--provenance`. Raw prices do not account for dividends and may jump because of splits, bonus shares or rights issues. The KSE-100 benchmark needs to be sourced separately; match its price-return or total-return convention to the asset series. The FX helper requires independently sourced, dated PKR-per-USD rates.
+
+## Excel dashboard
+
+Every pipeline run also writes `research_dashboard.xlsx` in the output directory. Open it in Excel for editable charts of annual growth versus volatility, cumulative returns, drawdowns and indexed performance, plus a correlation heatmap, price and return tables, data quality and source notes. Values are Python-computed snapshots; rerun the pipeline to refresh them.
 
 ## Calculation notes
 
