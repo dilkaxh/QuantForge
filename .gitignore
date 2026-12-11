@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env
+outputs/
+data/raw/
+data/private/
+.DS_Store
+
+quantforge_outputs/
