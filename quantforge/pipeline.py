@@ -15,6 +15,7 @@ import pandas as pd
 
 from . import __author__, __version__
 from .data import UNIVERSES, demo_prices, download_us, load_csv, quality_report, validate_prices
+from .dashboard import write_dashboard
 from .returns import log_returns, normalize, simple_returns, summary
 
 
@@ -88,6 +89,7 @@ def run(
         ],
     }
     (output / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    write_dashboard(output / "research_dashboard.xlsx", datasets, metadata)
     return datasets
 
 
