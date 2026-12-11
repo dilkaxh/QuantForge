@@ -1,0 +1,27 @@
+{
+  "project": "QuantForge",
+  "version": "0.1.1",
+  "creator": "Dilkash Kumar",
+  "market": "us",
+  "source": "demo",
+  "price_basis": "synthetic",
+  "provenance": "Seeded simulation; no actual securities prices.",
+  "annual_periods_assumed": 252,
+  "synthetic": true,
+  "currency": null,
+  "start_observed": "2025-01-02",
+  "end_observed": "2025-12-31",
+  "assets": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "SPY",
+    "GLD"
+  ],
+  "generated_utc": "2026-12-11T13:09:49.180602+00:00",
+  "limitations": [
+    "No exchange-calendar validation of omitted dates.",
+    "Illustrative asset selection; no inference of future returns.",
+    "Cross-market comparisons require matching return definitions and FX."
+  ]
+}
